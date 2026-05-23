@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manga-Bibliothek</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Lokale Manga-Bibliothek</p>
+          <h1>Manga-Bibliothek</h1>
+          <p class="subtitle">
+            Füge Mangas hinzu, aktualisiere neue Bände und markiere, welche du bereits besitzt.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="refreshAllBtn" class="btn secondary">Alle aktualisieren</button>
+        </div>
+      </header>
+
+      <section class="search-panel">
+        <form id="searchForm" class="search-form">
+          <label for="searchInput" class="sr-only">Manga suchen oder hinzufügen</label>
+          <input
+            id="searchInput"
+            name="search"
+            type="text"
+            placeholder="Manga-Name eingeben"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn primary">Suchen & hinzufügen</button>
+        </form>
+        <p id="statusText" class="status-text">Bereit. Gib einen Manga-Namen ein, um ihn der Bibliothek hinzuzufügen oder zu aktualisieren.</p>
+      </section>
+
+      <main>
+        <section id="library" class="library-grid" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <template id="mangaCardTemplate">
+      <article class="manga-card">
+        <div class="manga-card-header">
+          <div>
+            <p class="manga-id-label">Titel</p>
+            <h2 class="manga-title"></h2>
+          </div>
+          <button class="btn ghost refresh-btn">Aktualisieren</button>
+        </div>
+        <p class="manga-meta"></p>
+        <div class="volumes-wrapper"></div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
